@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import styles from '../../styles/videoComponent.module.css';
+import MicIcon from '@mui/icons-material/Mic';
+import MicOffIcon from '@mui/icons-material/MicOff';
+import CameraAltIcon from '@mui/icons-material/CameraAlt';
+import NoPhotographyIcon from '@mui/icons-material/NoPhotography';
+import BackHandIcon from '@mui/icons-material/BackHand';
+import DoNotTouchIcon from '@mui/icons-material/DoNotTouch';
+import CastIcon from '@mui/icons-material/Cast';
+import CastConnectedIcon from '@mui/icons-material/CastConnected';
+import AddReactionIcon from '@mui/icons-material/AddReaction';
 
 const EMOJIS = ['👍', '👏', '❤️', '😂', '😮', '🎉', '🙌', '🔥'];
 
@@ -18,18 +27,18 @@ export default function MeetingControls({ micOn, camOn, isOwner = false ,onEndAl
         </div>
       )}
 
-      <button className={styles.ctrlBtn} onClick={onToggleMic}>
-        {micOn ? '🎙 Mic on' : '🔇 Mic off'}
+      <button className={`${styles.ctrlBtn} ${micOn?styles.active:''}`} onClick={onToggleMic}>
+        {micOn ? <MicIcon/> : <MicOffIcon/>}
       </button>
-      <button className={styles.ctrlBtn} onClick={onToggleCam}>
-        {camOn ? '📹 Cam on' : '📷 Cam off'}
+      <button className={`${styles.ctrlBtn} ${camOn?styles.active:''}`} onClick={onToggleCam}>
+        {camOn ? <CameraAltIcon/> : <NoPhotographyIcon/>}
       </button>
       <button className={`${styles.ctrlBtn} ${handRaised ? styles.active : ''}`} onClick={onToggleHand}>
-        {handRaised ? '✋ Lower hand' : '✋ Raise hand'}
+        {handRaised ? <BackHandIcon/> : <DoNotTouchIcon/>}
       </button>
-      <button className={styles.ctrlBtn} onClick={() => setShowPicker((s) => !s)}>😀</button>
+      <button className={`${styles.ctrlBtn} ${showPicker?styles.active:''}`} onClick={() => setShowPicker((s) => !s)}><AddReactionIcon/></button>
       <button className={`${styles.ctrlBtn} ${sharing ? styles.active : ''}`} onClick={onToggleShare}>
-        {sharing ? '🖥 Stop sharing' : '🖥 Share screen'}
+        {sharing ? <CastConnectedIcon/> : <CastIcon/>}
       </button>
       <button className={`${styles.ctrlBtn} ${styles.leaveBtn}`} onClick={onLeave}>
         Leave
