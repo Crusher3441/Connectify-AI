@@ -11,6 +11,8 @@
 .tabs {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   min-height: 48px;
+  overflow-x: auto;
+  color: #fff;
 }
 
 .panel {
@@ -123,12 +125,14 @@
 
 .chatForm {
   display: flex;
+  width: 100%;
   gap: 8px;
   padding-top: 10px;
 }
 
 .chatInput {
   flex: 1;
+  width: 80%;
   background: var(--color-bg);
   border: 1px solid var(--color-text-muted);
   border-radius: var(--radius-md);
@@ -143,6 +147,7 @@
 
 .sendBtn {
   background: var(--color-primary);
+  overflow-x: auto;
   color: #fff;
   border: none;
   border-radius: var(--radius-md);
@@ -209,4 +214,88 @@
   height: 100%;
   background: var(--color-success);
   transition: width 0.5s ease;
+}
+
+/* ---- toggle button ---- */
+.toggleBtn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 110;
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--color-text);
+  transition: background 0.2s;
+}
+
+.toggleBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- desktop collapse ---- */
+.sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  transition: width 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  min-width: 0;
+  border-left: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ---- mobile drawer ---- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    max-width: 100vw;
+    transform: translateX(100%);
+    z-index: 200;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 150;
+    backdrop-filter: blur(2px);
+  }
+
+  .mobileHeader {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobileClose {
+    background: none;
+    border: none;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+  }
 }

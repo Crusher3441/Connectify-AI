@@ -25,11 +25,11 @@ export default function LandingPage() {
         <span className={styles.logo}>
           Connectify <span className={styles.logoAccent}>AI</span>
         </span>
-        {user && (
+        <span>{user && (
           <button className={styles.ghostBtn} onClick={() => navigate('/home')}>
             Go to dashboard
           </button>
-        )}
+        )}</span>
       </header>
 
       <section className={styles.content}>
